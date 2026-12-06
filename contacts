@@ -6,7 +6,6 @@
   </head>
 <Main>
   <section> 
-    <h1>Contact us.</h1>
     <nav aria-label="primary">
       <li><a href="index.html"aria label="home">Home</a></li>
       <li> <a href="products.html"aria label="Products">Products</a></li>
