@@ -1,0 +1,61 @@
+<!DOCTYPE=HTML>
+<html lang="en">
+  <head>
+      <meta charset="UTF-8">
+      <title>Contacts</title>
+      <image src="images/bakery-logo_c.png" width="300"alt="North Star Bakery Logo" hieght="100"></image>
+
+  </head>
+<Main>
+  <section> 
+    <nav aria-label="primary">
+      <li><a href="index.html"aria label="home">Home</a></li>
+      <li> <a href="products.html"aria label="Products">Products</a></li>
+      <li><a href="about.html"aria label="About">About</a></li>
+      <li><a href="contacts.html"aria label="contacts">Contacts</a></li>
+    </nav>
+  </section>
+</main><br>
+<body>
+  <section>
+    <h2>Place Order:</h2>
+      <section>  
+        <form action="/submit-order" method="POST">
+          <label for="address">Address:</label><br>
+        <input type="text" id="address" name="address" required><br><br>
+
+          <label for="phone">Cell Phone:</label><br>
+            <input type="tel" id="phone" name="phone" required><br><br>
+    </section><br>
+    <section>
+        <label for="item">Select Item:</label><br>
+          <select id="item" name="item" required>
+            <option value="item1">Cakes</option>
+            <option value="item2">Weekly Feature</option>
+            <option value="item3">Loaf</option>
+            <option value="item4">Cookie</option>
+      <label for="pickup-date">Pickup Date:</label>
+          <input type="date" id="pickup-date" name="pickup_date" required>
+      </select><br>
+    </section>
+  <p><strong><em></em>ALL ORDERS ARE MADE UPON REQUEST FOR QUALITY ASSURANCE.</strong></em></strong></p>
+    <section>
+      <label for="comments">Additional Request/Food allergies:</label><br>
+         <textarea id="comments" name="comments" rows="4" cols="30"></textarea><br><br>
+
+            <button type="submit">Order</button>
+        </form>
+</section>
+  <h2>Contact Us</h2>
+          <p>If you have any questions, comments, or feedback, we would love to hear from you! Please feel free to reach out to us using the contact information below:</p>
+  <ul>
+    <li>Address: 123 Main Street, Anytown, USA</li>
+    <li>Phone: (555) 123-4567</li> 
+    <li>Email: info@northstarbakery.com</li>
+  </ul>
+   <footer> <p><em>Our hours of operation are Monday through Friday, 8:00 AM to 6:00 PM.</em></p> </footer>
+
+
+
+  </body>
+
