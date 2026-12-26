@@ -5,6 +5,7 @@
       <title>Contacts</title>
       <image src="images/bakery-logo_c.png" width="300"alt="North Star Bakery Logo" hieght="100"></image>
       <link rel="stylesheet" href="css/styles.css">
+      <script src="script.js/orderform.js" defer></script>
   </head>
 <Main>
   <section> 
@@ -17,6 +18,7 @@
   </section>
 </main><br>
 <body>
+  
   <section>
     <h2>Place Order:</h2>
       <section>  
@@ -38,6 +40,29 @@
           <input type="date" id="pickup-date" name="pickup_date" required>
       </select><br>
     </section>
+<div>
+  <label for="item">Select Item:</label><br>
+  <select id="item" name="item">
+    <option value="item1" data-price="25">Cakes ($25)</option>
+    <option value="item2" data-price="18">Weekly Feature ($18)</option>
+    <option value="item3" data-price="8">Loaf ($8)</option>
+    <option value="item4" data-price="4">Cookie ($4)</option>
+  </select>
+
+  <label for="quantity">Qty:</label>
+  <input type="number" id="quantity" name="quantity" value="1" min="1" max="20">
+
+  <button type="button" id="add-to-cart-btn">Add to Cart</button>
+</div>
+
+<!-- Live Cart Display -->
+<div id="cart-section">
+  <h3>Your Cart</h3>
+  <ul id="cart-items"></ul>
+  <p><strong>Total: $<span id="cart-total">0.00</span></strong></p>
+  <button type="button" id="clear-cart-btn">Clear Cart</button>
+</div>
+
   <p><strong><em></em>ALL ORDERS ARE MADE UPON REQUEST FOR QUALITY ASSURANCE.</strong></em></strong></p>
     <section>
       <label for="comments">Additional Request/Food allergies:</label><br>
