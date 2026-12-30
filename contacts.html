@@ -32,10 +32,10 @@
     <section>
         <label for="item">Select Item:</label><br>
           <select id="item" name="item" required>
-            <option value="item1">Cakes</option>
-            <option value="item2">Weekly Feature</option>
-            <option value="item3">Loaf</option>
-            <option value="item4">Cookie</option>
+            <option value="item1"data-price="25">Cakes</option>
+            <option value="item2" data-price="18">Weekly Feature</option>
+            <option value="item3" data-price="8">Loaf</option>
+            <option value="item4" data-price="4">Cookie</option>
       <label for="pickup-date">Pickup Date:</label>
           <input type="date" id="pickup-date" name="pickup_date" required>
       </select><br>
@@ -43,14 +43,16 @@
 <div>
   <label for="item">Select Item:</label><br>
   <select id="item" name="item">
-    <option value="item1" data-price="25">Cakes ($25)</option>
+    <option value="item1" data-price="25">Cakescost=($25)</option>
     <option value="item2" data-price="18">Weekly Feature ($18)</option>
     <option value="item3" data-price="8">Loaf ($8)</option>
     <option value="item4" data-price="4">Cookie ($4)</option>
+
+ 
   </select>
 
   <label for="quantity">Qty:</label>
-  <input type="number" id="quantity" name="quantity" value="1" min="1" max="20">
+  <input type="number" id="quantity" name="quantity" value="1" min="1">
 
   <button type="button" id="add-to-cart-btn">Add to Cart</button>
 </div>

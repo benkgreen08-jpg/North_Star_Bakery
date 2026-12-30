@@ -1,100 +1,156 @@
-// Load saved cart from localStorage (or start with an empty array)
-let cart = JSON.parse(localStorage.getItem('northstarCart')) || [];
-
-const itemSelect = document.getElementById('item');
-const quantityInput = document.getElementById('quantity');
-const addBtn = document.getElementById('add-to-cart-btn');
-const clearBtn = document.getElementById('clear-cart-btn');
-const cartItemsList = document.getElementById('cart-items');
-const cartTotalEl = document.getElementById('cart-total');
-const orderForm = document.querySelector('form');
-
-// Save cart to browser storage and re-render the list
-function saveAndRenderCart() {
-  localStorage.setItem('northstarCart', JSON.stringify(cart));
-  renderCart();
-}
-
-// Display items and calculate total price
-function renderCart() {
-  cartItemsList.innerHTML = '';
-  let total = 0;
-
-  if (cart.length === 0) {
-    cartItemsList.innerHTML = '<li>Your cart is currently empty.</li>';
-    cartTotalEl.textContent = '0.00';
-    return;
+class CartManager {
+  constructor(storageKey = 'northstarCart') {
+    this.storageKey = storageKey;
+    this.cart = this.loadCart();
   }
 
-  cart.forEach((entry, index) => {
-    const itemSubtotal = entry.price * entry.qty;
-    total += itemSubtotal;
+  loadCart() {
+    try {
+      const data = localStorage.getItem(this.storageKey);
+      return data ? JSON.parse(data) : [];
+    } catch (e) {
+      console.error("Failed to parse cart data:", e);
+      return [];
+    }
+  }
 
-    const li = document.createElement('li');
-    li.textContent = `${entry.qty}x ${entry.name} - $${itemSubtotal.toFixed(2)} `;
+  save() {
+    localStorage.setItem(this.storageKey, JSON.stringify(this.cart));
+  }
 
-    // Add a remove button for each item
-    const removeBtn = document.createElement('button');
-    removeBtn.type = 'button';
-    removeBtn.textContent = 'Remove';
-    removeBtn.addEventListener('click', () => {
-      cart.splice(index, 1);
-      saveAndRenderCart();
-    });
+  addItem(item) {
+    const existing = this.cart.find(i => i.id === item.id);
+    if (existing) {
+      existing.qty += item.qty;
+    } // Validate input data
+     if (!item.id || typeof item.price !== 'number' || item.qty < 1) return;
+    else {
+      this.cart.push(item);
+    }
+    this.save();
+  }
 
-    li.appendChild(removeBtn);
-    cartItemsList.appendChild(li);
-  });
+  removeItem(index) {
+    this.cart.splice(index, 1);
+    this.save();
+  }
 
-  cartTotalEl.textContent = total.toFixed(2);
+  clear() {
+    this.cart = [];
+    localStorage.removeItem(this.storageKey);
+  }
+
+  get total() {
+    return this.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+  }
 }
 
-// Handle "Add to Cart" click
-addBtn.addEventListener('click', () => {
-  const selectedOption = itemSelect.options[itemSelect.selectedIndex];
-  const id = selectedOption.value;
-  const name = selectedOption.text.split(' ($')[0];
-  const price = parseFloat(selectedOption.dataset.price);
-  const qty = parseInt(quantityInput.value, 10);
+// Initialization and DOM Binding
+const cartManager = new CartManager();
 
-  if (qty < 1 ||(qty)) return;
+const render = () => {
+  const list = document.getElementById('cart-items');
+  const totalEl = document.getElementById('cart-total');
+  const fragment = document.createDocumentFragment();
 
-  // If item is already in cart, increase its quantity
-  const existingItem = cart.find(item => item.id === id);
-  if (existingItem) {
-    existingItem.qty += qty;
+  list.innerHTML = '';
+  
+  if (cartManager.cart.length === 0) {
+    list.innerHTML = '<li>Your cart is empty.</li>';
   } else {
-    cart.push({ id, name, price, qty });
+    cartManager.cart.forEach((item, index) => {
+      const li = document.createElement('li');
+      li.textContent = `${item.qty}x ${item.name} - $${(item.price * item.qty).toFixed(2)} `;
+      
+      const btn = document.createElement('button');
+      btn.textContent = 'Remove';
+      btn.onclick = () => { cartManager.removeItem(index); render(); };
+      
+      li.appendChild(btn);
+      fragment.appendChild(li);
+    });
+    list.appendChild(fragment);
   }
 
-  quantityInput.value = 1; // Reset quantity input
-  saveAndRenderCart();
+  totalEl.textContent = cartManager.total.toFixed(2);
+};
+/*
+document.getElementById('add-to-cart-btn')?.addEventListener('click', () => {
+  const select = document.getElementById('item');
+  const qtyInput = document.getElementById('quantity');
+  
+  const option = select.options[select.selectedIndex];
+  const qty = parseInt(qtyInput.value, 10);
+
+  if (!option.value || isNaN(qty) || qty < 1) return;
+
+  cartManager.addItem({
+    id: option.value,
+    name: option.text.split(' ($')[0],
+    price: parseFloat(option.dataset.price),
+    qty
+  });
+  
+  qtyInput.value = 1;
+  render();
 });
 
-// Handle "Clear Cart" click
-clearBtn.addEventListener('click', () => {
-  cart = [];
-  saveAndRenderCart();
+document.getElementById('clear-cart-btn')?.addEventListener('click', () => {
+  cartManager.clear();
+  render();
 });
 
-// Prevent submitting an empty order & clear cart on submit
-orderForm.addEventListener('submit', (e) => {
-  if (cart.length === 0) {
-    e.preventDefault();
-    alert('Please add at least one item to your cart before placing an order.');
+render();*/
+document.getElementById('add-to-cart-btn')?.addEventListener('click', () => {
+  const select = document.getElementById('item');
+  const qtyInput = document.getElementById('quantity');
+  
+  // Capture selected option
+  const option = select.options[select.selectedIndex];
+  
+  // Extract data attributes and values
+  const id = option.value;
+  const name = option.textContent.split(' ($')[0];
+  const price = parseFloat(option.dataset.price); // This pulls the price from the HTML
+  const qty = parseInt(qtyInput.value, 10);
+
+  if (!id || isNaN(price) || isNaN(qty) || qty < 1) {
+    alert("Please select a valid item and quantity.");
     return;
   }
 
-  // Optional: attach cart data as a hidden input before sending to /submit-order
-  const cartDataInput = document.createElement('input');
-  cartDataInput.type = 'hidden';
-  cartDataInput.name = 'cart_data';
-  cartDataInput.value = JSON.stringify(cart);
-  orderForm.appendChild(cartDataInput);
-
-  // Clear saved cart after submission
-  localStorage.removeItem('northstarCart');
+  cartManager.addItem({ id, name, price, qty });
+  
+  // Reset UI
+  qtyInput.value = 1;
+  render();
 });
 
-// Render any previously saved cart when the page loads
-renderCart();
+
+
+/**
+ * Updates the UI with the selected item's price.
+ * @param {HTMLSelectElement} selectElement 
+ * @param {HTMLElement} outputElement 
+ */
+const setupPriceCalculator = (selectElement, outputElement) => {
+  if (!selectElement || !outputElement) return;
+
+  selectElement.addEventListener('change', (event) => {
+    const selectedOption = event.target.options[event.target.selectedIndex];
+    const price = selectedOption.dataset.price;
+
+    if (price) {
+      outputElement.textContent = `Total Cost: $${price}`;
+    } else {
+      outputElement.textContent = '';
+    }
+  });
+};
+
+// Initialization
+document.addEventListener('DOMContentLoaded', () => {
+  const select = document.getElementById('item');
+  const display = document.getElementById('total-display');
+  setupPriceCalculator(select, display);
+});
